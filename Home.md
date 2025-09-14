@@ -60,10 +60,15 @@ Procedure (in order descending):
 *I navigated around the DNS error and logged in as the domain administrator.
 
 *I added a DNS record.
+
 *I used DNS manager to add a new host, created a reverse DNS lookup zone, and created a new PTR record.
+
 *I created the named domain users on ad01, an admin account and a normal user.
+
 *I prepared wks01 to join miller.local by setting wks01 DNS to 10.0.5.5.
+
 *I joined wks01 to my new domain by welcoming wks01 to miller.local.
+
 *I restarted wks01 to save all my changes.
 
 Troubleshooting/questions:
@@ -84,12 +89,34 @@ In this lab I configured my Linux box (dchp01-miller) in Proxmox.
 Procedure:
 -
 *I followed the tutorial and used the nmtui application to set a hostname and ip address for my Linux box.
+Steps for setting a static ip address:
+
+1. Type nmuti into the command line to make the GUI pop up.
+
+2. Press the enter key on “Edit the connection”.
+
+3. To move up and down use the arrow keys.
+
+4. Change the IPv4 address to manual.
+
+5. Type in the IPv4 address (make sure to include subnet mask), gateway, DNS server and the search domain.
+Set the hostname.
+
+6. Restart the network with sudo systemctl restart network.
+
+7. Type ip a to see your new information and make sure everything is right.
+
 *I added a privileged user "miller" who is a member of the wheel group.
+
 *I pinged several systems to make sure everything was working including a system outside of my network (google.com).
+
 *I configured my DNS to include a new host with PTR records for dchp01.
+
 *I took remote access of my Linux system via ssh in PowerShell through wks01.
+
 *I played around with some Linux commands in the command line, such as creating a directory, navigating to it, elevating my privileges via sudo, 
 and installing the tree package.
+
 *I then viewed the history of the commands I had just used.
 
 Troubleshooting/questions:
