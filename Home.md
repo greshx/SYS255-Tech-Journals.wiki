@@ -60,3 +60,43 @@ I did not have any problems with this lab everything somehow went exactly the wa
 New information:
 -
 I learned how to configure and create a DNS server and add a workstation to it so that I don't need to manually associate IP addresses with hostnames.
+
+***Lab03 - Linux
+-
+
+Summary:
+-
+In this lab I configured my Linux box (dchp01-miller) in Proxmox.
+
+Procedure:
+-
+*I followed the tutorial and used the nmtui application to set a hostname and ip address for my Linux box.
+*I added a privileged user "miller" who is a member of the wheel group.
+*I pinged several systems to make sure everything was working including a system outside of my network (google.com).
+*I configured my DNS to include a new host with PTR records for dchp01.
+*I took remote access of my Linux system via ssh in PowerShell through wks01.
+*I played around with some Linux commands in the command line, such as creating a directory, navigating to it, elevating my privileges via sudo, 
+and installing the tree package.
+*I then viewed the history of the commands I had just used.
+
+Troubleshooting/questions:
+-
+I had trouble initially logging in as root. To solve this I logged in as champuser and used sudo commands when needed to add a priveledged user and set up the box.
+
+New information:
+-
+In this lab I learned lots of new linux commands:
+* pwd Shows the current directory
+* cd Changes the directory. When using this command, you navigate up to different directories.
+* cd /home or _cd ~_ Brings you to the home directory
+* cd .. Brings you to the parent directory relative to where you are in the directory structure.
+* ls -l Lists information about the files and directories in the current directory.
+* man hier Displays the manual for the file hierarchies and directories, and their purposes.
+* man Displays the manual page for a given command (follow man with the name of the command you want to learn more about).
+* mkdir Makes a new directory.
+* yum install will install a packet that you tell the PowerShell to install.
+* sudo Superuser do, elevates permissions of the user as a "one time" thing.
+* groups Shows the groups that the current user is a member of.
+* sudo -i Allows you to act as the root user for a longer amount of time
+* exit Logouts of the current user.
+* whoami Displays current user.
