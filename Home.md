@@ -11,12 +11,19 @@ For this lab I used Proxmox to facilitate the creation of my network and firewal
 Procedure (in order descending):
 -
 *I navigated to Proxmox and logged in.
+
 *Then I set up the network adapters on fw01.
-*I opened it up and went through the steps for configuring the workstation. I assigned the interfaces and set the internet IP address. 
+
+*I opened it up and went through the steps for configuring the workstation. I assigned the interfaces and set the internet IP address.
+ 
 *I opened up wks01and configured it so that it is on my LAN segment. I added a new local admin account with my hostname, and configure the workstation to use the proper IPv4 properties.
+
 *I logged into pfsense on wks01 and set the settings to the ones shown in the lab. 
+
 *I ran a ping from fw01>champlain.edu to make sure it was connected to the internet. 
+
 *I opened up powershell on wks01 and ran some commands to make sure everything was working the way it is intended. I then made sure wks01 was also connected to the internet by navigating to champlain.edu in chrome. 
+
 *I used the tracert champlain.edu command in powershell to check whether packets are being routed from my private LAN to my WAN.
 
 Troubleshooting/questions:
@@ -41,11 +48,17 @@ In this lab I made and configured a DNS server and active directory to ad01.
 Procedure (in order descending):
 -
 *I connected ad01 network adapter to my LAN.
+
 *I configured the host and network.
+
 *I checked the networking to make sure everything was working properly.
+
 *I installed the ADDS role.
+
 *I promoted the server I made to be the primary domain controller.
+
 *I navigated around the DNS error and logged in as the domain administrator.
+
 *I added a DNS record.
 *I used DNS manager to add a new host, created a reverse DNS lookup zone, and created a new PTR record.
 *I created the named domain users on ad01, an admin account and a normal user.
