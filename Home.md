@@ -140,3 +140,70 @@ In this lab I learned lots of new linux commands:
 * sudo -i Allows you to act as the root user for a longer amount of time
 * exit Logouts of the current user.
 * whoami Displays current user.
+
+***Lab04 - DHCP
+-
+
+Summary:
+-
+In this lab I used to PuTTY to SSH into my dhcp01 client and make configurations to its dhcp file.
+
+Procedure:
+-
+*Open up microsoft edge on ad01 by looking in program files>microsoft edge>microsoft edge application.
+
+*Download PuTTY.
+
+*Install PuTTY through command line.
+
+*Use PuTTY to connect to dhcp01 remotely and log in as miller.
+
+*"sudo dnf install -y dhcp-server" to install dhcp on this server. Then "sudo -i" to become privileged user.
+
+*Once privileged user, "cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.bak" then "vi /etc/dhcp/dhcpd.conf".
+
+*Type the dhcp configuration as shown in the lab document VERY CAREFULLY.
+
+*[esc], ":wq" to save and close out of the vim editor.
+
+*Enter the following commands in sequence: systemctl start dhcpd, systemctl enable dhcpd, systemctl status dhcpd.
+
+*To configure the firewall to allow dhcp requests, enter the following commands in sequence: firewall-cmd --add-service=dhcp --permanent, firewall-cmd reload, firewall-cmd --list-all.
+
+*Switch to wks01.
+
+*Ethernet status>properties>ipv4 properties. Switch to obtain IP and DNS automatically.
+
+*Open command line, enter "ipconfig /all". Make sure everything looks correct.
+
+*Log back in to dhcp01.
+
+*Enter in command line: "sudo cat /var/log/messages | grep -i wks01-miller
+
+*Switch back to wks01. Start a capture in wireshark and open a command line.
+
+*Enter the following commands in sequence: "ipconfig /release", "ipconfig /renew", "ipconfig /all". Stop wireshark capture.
+
+*In wireshark, filter for udp.port==67 to see the 4 key dhcp messages.
+
+*Log back in to dhcp01 and enter the following command: "vi /etc/dhcp/dhcpd.conf". Then add sentences as outlined in SYS-255 Lab04-Deliverables doc to the bottom of the configuration. [esc], ":wq:" to save changes.
+
+Troubleshooting:
+-
+Initially, my dhcp01-miller host in ad01 was called dchp01-miller. It took a bit of grunting to figure out the problem but eventually I saw it and deleted the old host and added a new one with the correct name.
+I had trouble initially finding microsoft edge. I messed around a bit in the file explorer until I found it.
+Make sure every single command entered into the command line is accurate, and everything typed in to the vim is exactly as it should be. I had a couple times where things weren't working because I didn't enter them correctly.
+
+Deliverable 5 - 3 other items related  to dhcp:
+-
+1. Transaction ID (xid):
+
+The Transaction ID is a unique identifier assigned by the client to match requests and responses. This helps ensure that responses are correctly paired with the appropriate client request, especially if multiple clients are making DHCP requests simultaneously.
+
+2. Server Host Name (sname):
+
+The Server Host Name field contains the name of the DHCP server. This is optional but can be useful for identifying the DHCP server if multiple DHCP servers exist on the network. It's typically seen in the DHCP Offer or DHCP Acknowledgment messages.
+
+3. Client Hardware Address (chaddr):
+
+This field contains the MAC address of the client device that is requesting an IP address. It's used by the DHCP server to identify the client and assign it a specific lease. In a DHCP Discover message, for example, this is how the server knows which client is making the request.
