@@ -207,3 +207,22 @@ The Server Host Name field contains the name of the DHCP server. This is optiona
 3. Client Hardware Address (chaddr):
 
 This field contains the MAC address of the client device that is requesting an IP address. It's used by the DHCP server to identify the client and assign it a specific lease. In a DHCP Discover message, for example, this is how the server knows which client is making the request.
+
+***Securing SSH
+-
+Steps for securing ssh remote access:
+1. Open your OS, enter root permissions by doing "sudo -i".
+
+2. Enter "vi /etc/ssh/sshd_config"
+
+3. Find PermitRootLogin and change yes to no, and delete the hashtag.
+
+4. Enter "systemctl start sshd".
+
+5. Enter "systemctl restart sshd".
+
+/var/log/btmp records only failed login attempts on the system. You can read it using the lastb command.
+
+journalctl -u sshd shows all SSH logs, including both successful and failed logins.
+
+The main difference is that btmp tracks only failures, while journalctl gives full SSH details.
