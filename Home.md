@@ -187,17 +187,18 @@ The main difference is that btmp tracks only failures, while journalctl gives fu
 
 ***Linux File Lab
 -
-* groupadd (groupname) adds a new group
-* usermod -aG (groupname) (username) adds a user to a group > a is for append, G is for group
-* adduser adds a new user
-* mkdir /(directoryname) adds new directory
-* rmdir /(directoryname) removes directory
-* su (username) switch user
-* passwd (username) changes user's password
-* ls -ld /(directoryname) view the permissions for a directory
-* ls -l /(directoryname) view all files and permissions within a directory
-* echo (word) > something.txt saves the word to the new file you're creating
+All the commands I needed/learned to complete the assignment:
+* adduser adds a new user.
+* groupadd (groupname) adds a new group.
+* passwd (username) change the user's password.
+* usermod -aG (groupname) (username) adds a user to a group | a is for append, G is for group.
+* su (username) switch user.
+* rmdir /(directoryname) removes directory.
+* mkdir /(directoryname) adds new directory.
+* cd /(directory) move around the environment.
+* echo (example) > example.txt saves the example text to the new file you're creating with the name example.txt.
+* ls -l /(directoryname) view the files and permissions within a directory.
+* ls -ld /(directoryname) view the permissions for a directory.
 * chgrp (group) /(directoryname) changes the group of the directory Follow the directory by a file to change individual file group.
 * chown (group) /(directoryname) change ownership of the file. Follow the directory by a file to change individual file ownership.
-* cd /(directory) move around the environment
-* chmod (ugo)(-+)(rwx) file allows to change the permissions of the file for the owner (u), group (g), and others (o). RWX is read, write, execute
+* chmod (ugo)(-+)(rwx) file allows to change the permissions of the file for the owner (u), group (g), and others (o). RWX is read, write, execute.
