@@ -10,21 +10,14 @@ For this lab I used Proxmox to facilitate the creation of my network and firewal
 
 Procedure (in order descending):
 -
-*I navigated to Proxmox and logged in.
-
-*Then I set up the network adapters on fw01.
-
-*I opened it up and went through the steps for configuring the workstation. I assigned the interfaces and set the internet IP address.
- 
-*I opened up wks01and configured it so that it is on my LAN segment. I added a new local admin account with my hostname, and configure the workstation to use the proper IPv4 properties.
-
-*I logged into pfsense on wks01 and set the settings to the ones shown in the lab. 
-
-*I ran a ping from fw01>champlain.edu to make sure it was connected to the internet. 
-
-*I opened up powershell on wks01 and ran some commands to make sure everything was working the way it is intended. I then made sure wks01 was also connected to the internet by navigating to champlain.edu in chrome. 
-
-*I used the tracert champlain.edu command in powershell to check whether packets are being routed from my private LAN to my WAN.
+* I navigated to Proxmox and logged in.
+* Then I set up the network adapters on fw01.
+* I opened it up and went through the steps for configuring the workstation. I assigned the interfaces and set the internet IP address.
+* I opened up wks01and configured it so that it is on my LAN segment. I added a new local admin account with my hostname, and configure the workstation to use the proper IPv4 properties.
+* I logged into pfsense on wks01 and set the settings to the ones shown in the lab. 
+* I ran a ping from fw01>champlain.edu to make sure it was connected to the internet. 
+* I opened up powershell on wks01 and ran some commands to make sure everything was working the way it is intended. I then made sure wks01 was also connected to the internet by navigating to champlain.edu in chrome. 
+* I used the tracert champlain.edu command in powershell to check whether packets are being routed from my private LAN to my WAN.
 
 Troubleshooting/questions:
 -
@@ -33,10 +26,10 @@ Why did we set the primary DNS server (8.8.8.8) to google?
 
 New information:
 -
-I learned how to navigate Proxmox to get to different VM's.
-I learned how to configure two VM's (fw01 and wks01) to connect to the internet and connect to a LAN and WAN network I made.
-I learned how to use the command line interface of fw01 to configure it and make sure it was properly connected to my LAN.
-I learned how to make sure I had configured wks01 correctly using pings and commands such as ipconfig /all and tracert in windows powershell.
+* I learned how to navigate Proxmox to get to different VM's.
+* I learned how to configure two VM's (fw01 and wks01) to connect to the internet and connect to a LAN and WAN network I made.
+* I learned how to use the command line interface of fw01 to configure it and make sure it was properly connected to my LAN.
+* I learned how to make sure I had configured wks01 correctly using pings and commands such as ipconfig /all and tracert in windows powershell.
 
 ***Lab02 - Add DS and DNS
 -
@@ -47,29 +40,18 @@ In this lab I made and configured a DNS server and active directory to ad01.
 
 Procedure (in order descending):
 -
-*I connected ad01 network adapter to my LAN.
-
-*I configured the host and network.
-
-*I checked the networking to make sure everything was working properly.
-
-*I installed the ADDS role.
-
-*I promoted the server I made to be the primary domain controller.
-
-*I navigated around the DNS error and logged in as the domain administrator.
-
-*I added a DNS record.
-
-*I used DNS manager to add a new host, created a reverse DNS lookup zone, and created a new PTR record.
-
-*I created the named domain users on ad01, an admin account and a normal user.
-
-*I prepared wks01 to join miller.local by setting wks01 DNS to 10.0.5.5.
-
-*I joined wks01 to my new domain by welcoming wks01 to miller.local.
-
-*I restarted wks01 to save all my changes.
+* I connected ad01 network adapter to my LAN.
+* I configured the host and network.
+* I checked the networking to make sure everything was working properly.
+* I installed the ADDS role.
+* I promoted the server I made to be the primary domain controller.
+* I navigated around the DNS error and logged in as the domain administrator.
+* I added a DNS record.
+* I used DNS manager to add a new host, created a reverse DNS lookup zone, and created a new PTR record.
+* I created the named domain users on ad01, an admin account and a normal user.
+* I prepared wks01 to join miller.local by setting wks01 DNS to 10.0.5.5.
+* I joined wks01 to my new domain by welcoming wks01 to miller.local.
+* I restarted wks01 to save all my changes.
 
 Troubleshooting/questions:
 -
@@ -88,7 +70,7 @@ In this lab I configured my Linux box (dchp01-miller) in Proxmox.
 
 Procedure:
 -
-*I followed the tutorial and used the nmtui application to set a hostname and ip address for my Linux box.
+* I followed the tutorial and used the nmtui application to set a hostname and ip address for my Linux box.
 Steps for setting a static ip address:
 
 1. Type nmuti into the command line to make the GUI pop up.
@@ -105,19 +87,13 @@ Set the hostname.
 6. Restart the network with sudo systemctl restart network.
 
 7. Type ip a to see your new information and make sure everything is right.
-
-*I added a privileged user "miller" who is a member of the wheel group.
-
-*I pinged several systems to make sure everything was working including a system outside of my network (google.com).
-
-*I configured my DNS to include a new host with PTR records for dchp01.
-
-*I took remote access of my Linux system via ssh in PowerShell through wks01.
-
-*I played around with some Linux commands in the command line, such as creating a directory, navigating to it, elevating my privileges via sudo, 
+* I added a privileged user "miller" who is a member of the wheel group.
+* I pinged several systems to make sure everything was working including a system outside of my network (google.com).
+* I configured my DNS to include a new host with PTR records for dchp01.
+* I took remote access of my Linux system via ssh in PowerShell through wks01.
+* I played around with some Linux commands in the command line, such as creating a directory, navigating to it, elevating my privileges via sudo, 
 and installing the tree package.
-
-*I then viewed the history of the commands I had just used.
+* I then viewed the history of the commands I had just used.
 
 Troubleshooting/questions:
 -
@@ -150,43 +126,25 @@ In this lab I used to PuTTY to SSH into my dhcp01 client and make configurations
 
 Procedure:
 -
-*Open up microsoft edge on ad01 by looking in program files>microsoft edge>microsoft edge application.
-
-*Download PuTTY.
-
-*Install PuTTY through command line.
-
-*Use PuTTY to connect to dhcp01 remotely and log in as miller.
-
-*"sudo dnf install -y dhcp-server" to install dhcp on this server. Then "sudo -i" to become privileged user.
-
-*Once privileged user, "cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.bak" then "vi /etc/dhcp/dhcpd.conf".
-
-*Type the dhcp configuration as shown in the lab document VERY CAREFULLY.
-
-*[esc], ":wq" to save and close out of the vim editor.
-
-*Enter the following commands in sequence: systemctl start dhcpd, systemctl enable dhcpd, systemctl status dhcpd.
-
-*To configure the firewall to allow dhcp requests, enter the following commands in sequence: firewall-cmd --add-service=dhcp --permanent, firewall-cmd reload, firewall-cmd --list-all.
-
-*Switch to wks01.
-
-*Ethernet status>properties>ipv4 properties. Switch to obtain IP and DNS automatically.
-
-*Open command line, enter "ipconfig /all". Make sure everything looks correct.
-
-*Log back in to dhcp01.
-
-*Enter in command line: "sudo cat /var/log/messages | grep -i wks01-miller
-
-*Switch back to wks01. Start a capture in wireshark and open a command line.
-
-*Enter the following commands in sequence: "ipconfig /release", "ipconfig /renew", "ipconfig /all". Stop wireshark capture.
-
-*In wireshark, filter for udp.port==67 to see the 4 key dhcp messages.
-
-*Log back in to dhcp01 and enter the following command: "vi /etc/dhcp/dhcpd.conf". Then add sentences as outlined in SYS-255 Lab04-Deliverables doc to the bottom of the configuration. [esc], ":wq:" to save changes.
+* Open up microsoft edge on ad01 by looking in program files>microsoft edge>microsoft edge application.
+* Download PuTTY.
+* Install PuTTY through command line.
+* Use PuTTY to connect to dhcp01 remotely and log in as miller.
+* "sudo dnf install -y dhcp-server" to install dhcp on this server. Then "sudo -i" to become privileged user.
+* Once privileged user, "cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.bak" then "vi /etc/dhcp/dhcpd.conf".
+* Type the dhcp configuration as shown in the lab document VERY CAREFULLY.
+* [esc], ":wq" to save and close out of the vim editor.
+* Enter the following commands in sequence: systemctl start dhcpd, systemctl enable dhcpd, systemctl status dhcpd.
+* To configure the firewall to allow dhcp requests, enter the following commands in sequence: firewall-cmd --add-service=dhcp --permanent, firewall-cmd reload, firewall-cmd --list-all.
+* Switch to wks01.
+* Ethernet status>properties>ipv4 properties. Switch to obtain IP and DNS automatically.
+* Open command line, enter "ipconfig /all". Make sure everything looks correct.
+* Log back in to dhcp01.
+* Enter in command line: "sudo cat /var/log/messages | grep -i wks01-miller
+* Switch back to wks01. Start a capture in wireshark and open a command line.
+* Enter the following commands in sequence: "ipconfig /release", "ipconfig /renew", "ipconfig /all". Stop wireshark capture.
+* In wireshark, filter for udp.port==67 to see the 4 key dhcp messages.
+* Log back in to dhcp01 and enter the following command: "vi /etc/dhcp/dhcpd.conf". Then add sentences as outlined in SYS-255 Lab04-Deliverables doc to the bottom of the configuration. [esc], ":wq:" to save changes.
 
 Troubleshooting:
 -
