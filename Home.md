@@ -202,3 +202,46 @@ All the commands I needed/learned to complete the assignment:
 * chgrp (group) /(directoryname) changes the group of the directory Follow the directory by a file to change individual file group.
 * chown (group) /(directoryname) change ownership of the file. Follow the directory by a file to change individual file ownership.
 * chmod (ugo)(-+)(rwx) file allows to change the permissions of the file for the owner (u), group (g), and others (o). RWX is read, write, execute.
+
+***Lab07 - Server Core And Remote Admin Tools
+-
+Summary:
+-
+Isn this lab I setup a Windows Server to act as a file server. I used the command line to perform usual local tasks (change the IP, change the server name, etc). I also connected to the new server FS02 from AD02 using RSAT and add File Services. I created a group and gorup policy and made some users with different permissions. Then I created a mapped drive only users of the Sales-Users group could access.
+
+Procedure:
+-
+* I configured fs02-miller to have the correct hostname, domain, IP, gateway and DNS IP's, I joined the server to my AD domain, and I connected to the new server from ad02-miller using RSAT and the add file services role.
+* On ad02-miller, I created a new global security group (Sales-Users) in the groups OU in the sys255 directory I made. I then created 2 users (Alice and Bob) and added Alice to the Sales-Users group.
+* I created a new share on fs02-miller using server manager, created a share named Sales, then I assigned the Sales-Users group to have full control and everyone else have no access. 
+* The last thing I did was create an S:\ drive and created a group policy to map that drive to the the Sales share for all users in the Sales-Users group. 
+
+Troubleshooting:
+-
+I did not run into many issues with this lab at all everything went surprisingly well. I followed instructions from websites I found online and I wouldn't say I struggled to find any information.
+
+Deliverable 5:
+-
+Group Policy and Mapping Network Drives
+* To complete deliverable 5 I went to group policy management in server manager on my ad02-miller system.
+* I right clicked the users folder under sys255 and created a new GPO named Sales Drive Access.
+* I right clicked the new GPO and selected edit settings > user configuration > Preferences > Windows Settings > Drive Maps > Right Click New > Mapped Drive
+* I selected New Drive Properties and changed the following settings under the general tab:
+Action: Update
+Map the drive to the correct location (\fs01-savannah\Sales)
+Check Reconnect
+Label the drive (Sales-User-Drive)
+Drive Letter choice (S)
+* Then I changed the following settings under the common tab:
+Select "Run in logged-on user's security context" and "Item-level targeting"
+Go to "targeting" > New Item > Security Group, and added the Sales-Users group
+* I hit OK and ran gpudate /force in the command line on ad02-miller and wks02-miller.
+* The last thing I did was sign in to wks02 as the user Alice and after running gpudate /force in the command line I located the mapped drive and made sure she could access it.
+
+* I also did some more research into what a mapped drive actually is:
+A mapped network drive is a way to connect to a folder on another computer (usually on the same network) so it looks like a regular drive (like C: or D:) on your own computer. This lets you easily access shared files and folders as if they were stored locally, even though they’re actually on a different machine. It’s like creating a shortcut to a shared storage space.
+
+Sources:
+* https://woshub.com/map-network-drives-shared-folders-gpo/
+* https://activedirectorypro.com/map-network-drives-with-group-policy/
+* https://www.lifewire.com/what-is-a-mapped-drive-2625932
