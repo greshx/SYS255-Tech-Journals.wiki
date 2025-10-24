@@ -264,3 +264,5 @@ Procedure:
 4. Configure a new DHCP scope. (DHCP > fs02-miller > ipv4 > new scope. Add a name (miller.scope). IP address Range = 10.0.5.150 - 10.0.5.175. Subnet Mask 255.255.255.0. Lease Duration = 12 hours. Default gateway = 10.0.5.2. Parent domain = miller.local. Configure DNS = 10.0.5.6 (Make sure it validates).
 
 5. Test connectivity by opening the workstation and running ipconfig /all. (DHCP server should be 10.0.5.8).
+
+***Lab08
