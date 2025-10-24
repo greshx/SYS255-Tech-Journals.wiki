@@ -265,4 +265,55 @@ Procedure:
 
 5. Test connectivity by opening the workstation and running ipconfig /all. (DHCP server should be 10.0.5.8).
 
-***Lab08
+***Lab08: Apache Lab
+-
+Summary:
+-
+In this lab I setup web02, installed httpd, configured it, and joined web02 to my AD domain.
+
+Procedure:
+-
+(This includes the apache installation and firewall configuration)
+1. Launch web02 using champuser/Ch@mpl@1n!25. sudo -i, then open nmtui.
+
+2. Configure nmtui according to lab instructions. (Also change hostname - web02-miller)
+
+3. restart network using: systemctl restart NetworkManager.service
+
+4. Add new admin user:
+useradd miller
+passwd miller
+usermod -aG wheel miller
+
+5. Open AD and add the new IP and computer as a hew host in the forward lookup zone for DNS.
+
+6. Secure SSH by disabling remote root login.
+
+7. SSH into web02-miller from AD. Run sudo -i, then yum install httpd.
+
+8. Configure the firewall by running the following commands:
+firewall-cmd --add-port=80/tcp --permanent
+firewall-cmd --add-port=443/tcp --permanent
+firewall-cmd --reload
+systemctl enable httpd
+systemctl start httpd
+Check if it everything is configured correctly by running: firewall-cmd --list-all
+
+9. Next run cd /var/www/html, then vi /var/www/html/index.html
+
+10. In vi, delete everything and paste the following:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>web02-miller</title>
+</head>
+<body>
+    <h1>In space, no one can hear you scream.</h1>
+</body>
+</html>
+
+11. Navigate to web server (put web02-miller/ in URL on a workstation) and check if you can see the text.
+
+12. Run yum install -y php on web02-miller, then systemctl restart httpd to save the changes. Then exit > exit so you are back at root@web02-miller.
+
+13. Run yum install -y realmd samba samba-common oddjob oddjob-mkomedir sssd, then run realm join --user=miller.manly-adm@MILLER.LOCAL MILLER.LOCAL. Then run realm list to check if it worked. Also look active directory users and computers on the ad, under miller.local > computers, you should see web02-miller.
