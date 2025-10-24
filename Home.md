@@ -245,3 +245,20 @@ Sources:
 * https://woshub.com/map-network-drives-shared-folders-gpo/
 * https://activedirectorypro.com/map-network-drives-with-group-policy/
 * https://www.lifewire.com/what-is-a-mapped-drive-2625932
+
+***DHCP is Down!!!
+-
+
+Summary:
+-
+In this lab we were our sneaky CIO Alice stole the DHCP server from the server room because she loves to torment us! (She didn't say that but I hired a very, very good PI who found out the truth) Then she told us about what happened and said we had to get DHCP services back up and running as soon as possible. In this lab I made my fs02-miller VM into a DHCP server, and created a scope.
+
+Procedure:
+-
+1. On the AD's Server Manager I Installed the DHCP Role on fs02-miller. (fs02-miller > add roles and features > roles > check DHCP server)
+
+2.
+
+Troubleshooting:
+-
+ex
