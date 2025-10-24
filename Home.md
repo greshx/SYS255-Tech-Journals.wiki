@@ -257,8 +257,10 @@ Procedure:
 -
 1. On the AD's Server Manager I Installed the DHCP Role on fs02-miller. (fs02-miller > add roles and features > roles > check DHCP server)
 
-2.
+2. Add RSAT DHCP tools on to have a GUI on the AD. (ad02-miller > add roles and features > features > Remote Server Administration Tools > Role Administration Tools > Check DHCP Servers Tools)
 
-Troubleshooting:
--
-ex
+3. Open DHCP manager on the AD. (DHCP > fs02-miller > DHCP manager)
+
+4. Configure a new DHCP scope. (DHCP > fs02-miller > ipv4 > new scope. Add a name (miller.scope). IP address Range = 10.0.5.150 - 10.0.5.175. Subnet Mask 255.255.255.0. Lease Duration = 12 hours. Default gateway = 10.0.5.2. Parent domain = miller.local. Configure DNS = 10.0.5.6 (Make sure it validates).
+
+5. Test connectivity by opening the workstation and running ipconfig /all. (DHCP server should be 10.0.5.8).
