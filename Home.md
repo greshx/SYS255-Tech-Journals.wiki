@@ -317,3 +317,10 @@ Check if it everything is configured correctly by running: firewall-cmd --list-a
 12. Run yum install -y php on web02-miller, then systemctl restart httpd to save the changes. Then exit > exit so you are back at root@web02-miller.
 
 13. Run yum install -y realmd samba samba-common oddjob oddjob-mkomedir sssd, then run realm join --user=miller.manly-adm@MILLER.LOCAL MILLER.LOCAL. Then run realm list to check if it worked. Also look active directory users and computers on the ad, under miller.local > computers, you should see web02-miller.
+
+***Lab: Powershell Scripting
+-
+
+Summary:
+-
+In this lab I was introduced to powershell scripting. I learned how to create an alias, create scripts and run them using notepad, add parameters, and remotely get a powershell session. I also learned how to create a new user and group using powershell on my AD.
