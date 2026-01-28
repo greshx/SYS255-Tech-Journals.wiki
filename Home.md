@@ -1,8 +1,9 @@
 Welcome to my SYS255-Tech-Journals wiki!
----
+-
 
-**Lab01 - Environment Setup**
 ---
+Lab01 - Environment Setup
+-
 
 Summary:
 -
@@ -31,8 +32,9 @@ New information:
 * I learned how to use the command line interface of fw01 to configure it and make sure it was properly connected to my LAN.
 * I learned how to make sure I had configured wks01 correctly using pings and commands such as ipconfig /all and tracert in windows powershell.
 
-**Lab02 - Add DS and DNS**
 ---
+Lab02 - Add DS and DNS
+-
 
 Summary:
 -
