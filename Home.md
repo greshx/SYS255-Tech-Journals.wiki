@@ -63,8 +63,9 @@ New information:
 -
 I learned how to configure and create a DNS server and add a workstation to it so that I don't need to manually associate IP addresses with hostnames.
 
-**Lab03 - Linux**
 ---
+Lab03 - Linux
+-
 
 Summary:
 -
@@ -119,8 +120,9 @@ In this lab I learned lots of new linux commands:
 * exit Logouts of the current user.
 * whoami Displays current user.
 
-**Lab04 - DHCP**
 ---
+Lab04 - DHCP
+-
 
 Summary:
 -
@@ -168,8 +170,9 @@ The Server Host Name field contains the name of the DHCP server. This is optiona
 
 This field contains the MAC address of the client device that is requesting an IP address. It's used by the DHCP server to identify the client and assign it a specific lease. In a DHCP Discover message, for example, this is how the server knows which client is making the request.
 
-**Securing SSH**
 ---
+Securing SSH
+-
 Steps for securing ssh remote access:
 1. Open your OS, enter root permissions by doing "sudo -i".
 
@@ -187,8 +190,9 @@ journalctl -u sshd shows all SSH logs, including both successful and failed logi
 
 The main difference is that btmp tracks only failures, while journalctl gives full SSH details.
 
-**Linux File Lab**
 ---
+Linux File Lab
+-
 All the commands I needed/learned to complete the assignment:
 * adduser adds a new user.
 * groupadd (groupname) adds a new group.
@@ -205,8 +209,9 @@ All the commands I needed/learned to complete the assignment:
 * chown (group) /(directoryname) change ownership of the file. Follow the directory by a file to change individual file ownership.
 * chmod (ugo)(-+)(rwx) file allows to change the permissions of the file for the owner (u), group (g), and others (o). RWX is read, write, execute.
 
-**Lab07 - Server Core And Remote Admin Tools**
 ---
+Lab07 - Server Core And Remote Admin Tools
+-
 Summary:
 -
 Isn this lab I setup a Windows Server to act as a file server. I used the command line to perform usual local tasks (change the IP, change the server name, etc). I also connected to the new server FS02 from AD02 using RSAT and add File Services. I created a group and gorup policy and made some users with different permissions. Then I created a mapped drive only users of the Sales-Users group could access.
@@ -248,8 +253,9 @@ Sources:
 * https://activedirectorypro.com/map-network-drives-with-group-policy/
 * https://www.lifewire.com/what-is-a-mapped-drive-2625932
 
-**DHCP is Down!!!**
 ---
+DHCP is Down!!!
+-
 
 Summary:
 -
@@ -267,8 +273,9 @@ Procedure:
 
 5. Test connectivity by opening the workstation and running ipconfig /all. (DHCP server should be 10.0.5.8).
 
-**Lab08: Apache Lab**
 ---
+Lab08: Apache Lab
+-
 Summary:
 -
 In this lab I setup web02, installed httpd, configured it, and joined web02 to my AD domain.
@@ -320,8 +327,9 @@ Check if it everything is configured correctly by running: firewall-cmd --list-a
 
 13. Run yum install -y realmd samba samba-common oddjob oddjob-mkomedir sssd, then run realm join --user=miller.manly-adm@MILLER.LOCAL MILLER.LOCAL. Then run realm list to check if it worked. Also look active directory users and computers on the ad, under miller.local > computers, you should see web02-miller.
 
-**Lab: Powershell Scripting**
 ---
+Lab: Powershell Scripting
+-
 
 Summary:
 -
